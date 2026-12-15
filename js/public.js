@@ -388,7 +388,9 @@ PAGES.shipping=()=>{
  <h2>How the total price is built</h2><p>${esc(c.priceText)}</p><h2>Duties by region</h2>${[['EU','eu'],['UK','uk'],['United States','us'],['Canada','ca'],['Rest of world','row']].map(([n,k])=>`<p><b>${n}.</b> ${esc(pr.duties[k])}</p>`).join('')}
  <h2>Packing and breakage</h2><p>${esc(c.packing)}</p><h2>Returns</h2><p>${esc(c.returns)}</p></div>`;
 };
-PAGES.contact=()=>`${head('Contact',esc(db.content.promise))}${pband('textile-shop','center 55%')}<p class="row">${ext(wa('Hello Yad Atlas, I have a question.'),'WhatsApp '+esc(db.content.whatsapp||WA_DEFAULT))}<a class="btn" href="mailto:${esc(db.content.email)}">${ic('mail')} ${esc(db.content.email)}</a><a class="btn" href="${esc(igUrl())}" target="_blank" rel="noopener">${igIc()} Instagram</a></p>
+PAGES.contact=()=>`<section class="ct-hero"><div class="ct-bg">${pic('textile-shop',SCENE['textile-shop'],'70% 55%')}</div><div class="ct-veil" aria-hidden="true"></div><i class="ct-tag">Illustrative image</i>
+ <div class="ct-body"><h1>Contact</h1><p class="lead">${esc(db.content.promise)}</p>
+ <p class="row">${ext(wa('Hello Yad Atlas, I have a question.'),'WhatsApp '+esc(db.content.whatsapp||WA_DEFAULT),'btn primary')}<a class="btn" href="mailto:${esc(db.content.email)}">${ic('mail')} ${esc(db.content.email)}</a><a class="btn" href="${esc(igUrl())}" target="_blank" rel="noopener">${igIc()} Instagram</a></p></div></section>
  <form class="panel form" data-form="contact">${field('name','Name','','text','required')}${field('email','Email','','email','required')}${area('text','Message','','required')}<button class="btn primary">Send message</button></form>`;
 FORM.contact=async(d,f)=>{const m={id:uid(),type:'Contact',...d,at:new Date().toISOString(),done:false};if(!await publicInsert('messages',{id:m.id,data:m}))return;db.messages.push(m);save();f.reset();toast('Message saved. In the live site a person answers within 24 hours.')};
 FORM.news=async(d,f)=>{if(!await publicInsert('subscribers',{email:d.email.trim().toLowerCase()},true))return;db.subscribers.push({email:d.email,at:new Date().toISOString()});save();f.reset();toast('Signed up. Thank you.')};
